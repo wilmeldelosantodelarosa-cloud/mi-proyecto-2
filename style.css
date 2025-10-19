@@ -1,0 +1,330 @@
+/* style.css */
+
+/*--------------------------------------------------------------
+# Variables de Color y Estilos Generales
+--------------------------------------------------------------*/
+:root {
+  --primary-color: #2C3E50;
+  --secondary-color: #18BC9C;
+  --accent-color: #F39C12;
+  --text-color: #34495E;
+  --light-text-color: #f8f9fa;
+  --background-color: #ecf0f1;
+  --card-bg-color: #ffffff;
+  --navbar-bg: rgba(255, 255, 255, 0.9);
+  --navbar-text: #2C3E50;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --transition-speed: 0.4s;
+}
+
+body.dark-mode {
+  --primary-color: #34495E;
+  --secondary-color: #1ABC9C;
+  --accent-color: #F1C40F;
+  --text-color: #ecf0f1;
+  --light-text-color: #ecf0f1;
+  --background-color: #212f3d;
+  --card-bg-color: #2c3e50;
+  --navbar-bg: rgba(44, 62, 80, 0.95);
+  --navbar-text: #ecf0f1;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-color);
+}
+
+.bg-light-custom {
+    background-color: var(--card-bg-color);
+    transition: background-color var(--transition-speed) ease;
+}
+
+.card {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    border: none;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background-color var(--transition-speed) ease;
+}
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/*--------------------------------------------------------------
+# Navbar
+--------------------------------------------------------------*/
+#mainNav {
+    background-color: var(--navbar-bg);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0.5rem 1rem var(--shadow-color);
+    transition: background-color var(--transition-speed) ease;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+#mainNav .navbar-brand {
+    color: var(--secondary-color);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+#mainNav .nav-link {
+    color: var(--navbar-text);
+    font-weight: 600;
+    position: relative;
+    padding: 0.5rem 1rem;
+}
+
+#mainNav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 1rem;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width var(--transition-speed) ease;
+}
+
+#mainNav .nav-link:hover::after,
+#mainNav .nav-link.active::after {
+    width: calc(100% - 2rem);
+}
+
+#mainNav .navbar-toggler {
+    border-color: var(--navbar-text);
+    color: var(--navbar-text);
+}
+
+/*--------------------------------------------------------------
+# Modo Oscuro Toggle
+--------------------------------------------------------------*/
+.theme-switch-wrapper .form-check-input {
+  width: 3.5em;
+  height: 1.75em;
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  cursor: pointer;
+  background-image: none; /* remove default bootstrap icons */
+}
+.theme-switch-wrapper .form-check-label {
+    margin-left: -3em;
+    margin-top: 0.2em;
+    color: var(--accent-color);
+    cursor: pointer;
+    z-index: 10;
+}
+.theme-switch-wrapper .sun-icon {
+    display: none;
+}
+body.dark-mode .theme-switch-wrapper .sun-icon {
+    display: inline-block;
+}
+body.dark-mode .theme-switch-wrapper .moon-icon {
+    display: none;
+}
+
+/*--------------------------------------------------------------
+# Sección Inicio --> ¡AQUÍ ESTÁ LA CORRECCIÓN!
+--------------------------------------------------------------*/
+.masthead .banner-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden; /* Buena práctica para contenedores */
+}
+.masthead .banner-img {
+    position: absolute; /* CAMBIO: Posicionamiento absoluto */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1; /* CAMBIO: Capa inferior */
+}
+.masthead .banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3));
+    z-index: 2; /* CAMBIO: Capa del medio */
+}
+.masthead .banner-text {
+    position: relative; /* CAMBIO: Relativo para que respete el z-index */
+    width: 90%;
+    color: white;
+    z-index: 3; /* CAMBIO: Capa superior */
+    
+    /* Centrado con Flexbox para mayor robustez */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    margin: auto;
+}
+.masthead .cta-button {
+    font-size: 1.25rem;
+    padding: 1rem 2.5rem;
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+.masthead .cta-button:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+
+/*--------------------------------------------------------------
+# Secciones: Servicios, Equipo, Contacto
+--------------------------------------------------------------*/
+.service-card:hover, .team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 2rem var(--shadow-color) !important;
+}
+
+.service-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    background-color: var(--secondary-color);
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.team-img {
+    width: 150px;
+    height: 150px;
+    border: 5px solid var(--secondary-color);
+    object-fit: cover;
+}
+.contact-info-card {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    transition: all var(--transition-speed) ease;
+}
+.contact-info-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 1rem 3rem var(--shadow-color) !important;
+}
+.phone-number {
+    font-weight: 700;
+    color: var(--light-text-color);
+    transition: color var(--transition-speed) ease;
+}
+.phone-number:hover {
+    color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Sección Testimonios
+--------------------------------------------------------------*/
+.testimonial-card {
+    border-left: 5px solid var(--secondary-color);
+    padding: 1.5rem;
+    margin: 1rem;
+}
+.testimonial-img-wrapper {
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    background-size: 400% 400%;
+    animation: rainbow-border 4s linear infinite, heartbeat 1.5s ease-in-out infinite;
+}
+.testimonial-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--card-bg-color);
+}
+
+@keyframes rainbow-border {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+#testimonialCarousel .carousel-control-prev,
+#testimonialCarousel .carousel-control-next {
+    width: 5%;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 100px;
+}
+
+#testimonialCarousel .carousel-control-prev-icon,
+#testimonialCarousel .carousel-control-next-icon {
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    padding: 1.5rem;
+    background-size: 50% 50%;
+}
+
+/*--------------------------------------------------------------
+# Footer
+--------------------------------------------------------------*/
+.footer {
+    background-color: var(--primary-color);
+}
+.footer .btn-social {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.25rem;
+    border-radius: 100%;
+}
+.footer .copyright small {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/*--------------------------------------------------------------
+# Modal
+--------------------------------------------------------------*/
+#emailModal .modal-content {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+}
+#emailModal .modal-header,
+#emailModal .modal-footer {
+    border-color: var(--primary-color);
+}
+
+/*--------------------------------------------------------------
+# Media Queries para Responsividad
+--------------------------------------------------------------*/
+@media (max-width: 991.98px) {
+  #mainNav .nav-link::after {
+      display: none;
+  }
+}
